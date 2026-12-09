@@ -58,16 +58,16 @@ nav.drawer .btn{margin-top:22px}
 .micro svg{width:1em;height:1em;color:var(--pink)}
 
 /* hero */
-.hero{background:var(--black);color:#fff;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden;padding-top:64px}
-.hero::before{content:"";position:absolute;width:420px;height:420px;right:-140px;top:30%;background:radial-gradient(circle,rgba(255,46,147,.28),transparent 65%);pointer-events:none}
-.hero .photo{position:relative;flex:1 1 auto;min-height:230px;max-height:560px}
-.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
-.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.1) 0%,transparent 35%,rgba(10,10,10,.85) 82%,var(--black) 100%)}
-.hero .txt{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;padding:0 20px 22px;margin-top:-64px;width:100%;max-width:1080px;margin-left:auto;margin-right:auto}
-.tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:rgba(255,46,147,.14);border:1px solid rgba(255,46,147,.4);color:#ff7cbc;font-weight:600;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
-.hero h1{font-size:clamp(1.55rem,6.6vw,2.6rem);line-height:1.1;font-weight:800;letter-spacing:-.015em}
+.hero{background:var(--black);color:#fff;position:relative;overflow:hidden;height:100svh;min-height:600px}
+.hero::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:35%;background:radial-gradient(circle,rgba(255,46,147,.25),transparent 65%);pointer-events:none}
+.hero .photo{position:absolute;top:64px;left:0;right:0;height:60%}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.15) 0%,transparent 30%,rgba(10,10,10,.8) 80%,var(--black) 100%)}
+.hero .txt{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:40px 20px 20px;background:linear-gradient(180deg,transparent,var(--black) 38px)}
+.tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:rgba(255,46,147,.14);border:1px solid rgba(255,46,147,.4);color:#ff7cbc;font-weight:600;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(1.45rem,6.2vw,2.2rem);line-height:1.12;font-weight:800;letter-spacing:-.015em}
 .hero h1 em{font-style:normal;color:var(--pink)}
-.hero .sub{color:#d2d2d2;font-size:.97rem;line-height:1.45}
+.hero .sub{color:#d2d2d2;font-size:.93rem;line-height:1.4}
 .chips{display:none}
 
 /* sections */
@@ -133,7 +133,7 @@ footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;
 .sticky.show{transform:none}
 .sticky .btn{padding:15px 20px}
 
-@media(max-height:700px) and (max-width:819px){.hero .sub{display:none}}
+@media(max-height:720px) and (max-width:819px){.hero .sub{display:none}}
 
 @media(min-width:820px){
   .bar{height:72px}
@@ -143,12 +143,12 @@ footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;
   .dnav a:hover{color:var(--pink)}
   .dnav .btn{width:auto;padding:12px 24px;font-size:.92rem;box-shadow:none;color:#fff}
   html{scroll-padding-top:80px}
-  .hero{padding-top:72px;flex-direction:row-reverse;align-items:stretch;max-width:none}
-  .hero .photo{flex:0 0 46%;max-height:none;min-height:640px}
-  .hero .photo::after{background:linear-gradient(270deg,transparent 40%,var(--black) 100%)}
-  .hero .txt{margin:0;padding:0 56px 0 max(20px,calc((100vw - 1080px)/2));justify-content:center;gap:22px;max-width:none;flex:1}
-  .hero h1{font-size:clamp(2.2rem,3.6vw,3.2rem)}
-  .hero .sub{font-size:1.1rem;max-width:520px}
+  .hero{height:100svh;min-height:620px;max-height:820px;display:flex;flex-direction:row;padding-top:72px}
+  .hero .photo{position:absolute;top:72px;bottom:0;right:0;left:auto;height:auto;width:44%}
+  .hero .photo::after{background:linear-gradient(270deg,transparent 45%,var(--black) 100%)}
+  .hero .txt{position:relative;background:none;width:58%;max-width:none;padding:0 40px 0 max(20px,calc((100vw - 1080px)/2));justify-content:center;gap:20px;align-self:stretch}
+  .hero h1{font-size:clamp(2rem,3.1vw,2.9rem)}
+  .hero .sub{font-size:1.08rem;max-width:520px}
   .hero .btn{width:auto;align-self:flex-start}
   .hero .micro{justify-content:flex-start}
   .chips{display:flex;flex-wrap:wrap;gap:10px 22px;color:#bbb;font-size:.9rem}
@@ -163,6 +163,21 @@ footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;
   footer{padding-bottom:30px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* paleta rosa e preto */
+body{background:var(--black);color:#fff}
+:root{--muted:#b9aeb4;--panel:#171015}
+.para,#como-funciona,#duvidas{background:#110a0f}
+.list li,.step{background:var(--panel);border:1px solid #2b1c25;box-shadow:none}
+.list b,.step h3{color:#fff}
+.list li .ic{background:rgba(255,46,147,.14);border:1px solid rgba(255,46,147,.35)}
+.callout{background:linear-gradient(135deg,rgba(255,46,147,.16),rgba(255,46,147,.04));border:1px solid rgba(255,46,147,.35);border-left:4px solid var(--pink)}
+.step::after{color:#3b2632}
+details{border-bottom:1px solid #2b1c25}
+.final{background:linear-gradient(150deg,#ff2e93 0%,#c9106a 60%,#7d0a45 100%)}
+.final::before{background:radial-gradient(circle,rgba(0,0,0,.25),transparent 65%)}
+.final p{color:#fff}
+.final .btn{background:var(--black);box-shadow:0 12px 30px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -253,10 +268,10 @@ footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;
 <!-- RESULTADOS_AQUI -->
 
 <!-- 4. BOTÃO -->
-<section style="padding:48px 0;background:#fff">
+<section style="padding:48px 0;background:var(--black)">
   <div class="wrap">
     <div class="btn-wrap"><a class="btn cta" href="FORM_URL">Quero minha vaga <svg class="i"><use href="#arrow"/></svg></a></div>
-    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px">Preencha a aplicação e eu entro em contato com você.</p>
+    <p style="text-align:center;color:#aaa;font-size:.9rem;margin-top:14px">Preencha a aplicação e eu entro em contato com você.</p>
   </div>
 </section>
 
