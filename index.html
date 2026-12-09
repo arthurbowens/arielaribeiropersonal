@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariela Ribeiro, Personal Trainer | Consultoria online para mulheres 40+</title>
+<meta name="claude:search" content="Landing page de uma personal trainer com consultoria online de treino de força para mulheres acima de 40 anos. A pessoa lê a proposta e clica no botão para preencher um formulário de aplicação. Visual rosa e preto, feito para celular, com menu hambúrguer. Parecida com página de captação de consultoria fitness.">
+<meta name="description" content="Ajudo mulheres 40+ a perder 6kg de gordura sem perder músculos, treinando em casa ou na academia.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff2e93;
+  --pink-d:#d4146f;
+  --blush:#fff0f7;
+  --black:#0a0a0a;
+  --black2:#141414;
+  --ink:#1a1a1a;
+  --muted:#625b5f;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Outfit',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+svg.i{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,10,10,.9);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.06)}
+.bar{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px}
+.mono{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--pink-d));display:grid;place-items:center;font-weight:800;font-size:.95rem;letter-spacing:-.02em}
+.logo .n{display:flex;flex-direction:column;line-height:1.1}
+.logo b{font-size:1.05rem;font-weight:700;letter-spacing:.01em}
+.logo small{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);font-weight:600;margin-top:3px}
+.burger{width:46px;height:46px;border:1px solid rgba(255,255,255,.14);background:none;color:#fff;display:grid;place-items:center;cursor:pointer;border-radius:12px}
+.burger svg{width:24px;height:24px}
+.burger .x{display:none}
+.menu-open .burger .b{display:none}
+.menu-open .burger .x{display:block}
+nav.drawer{position:fixed;top:64px;left:0;right:0;background:var(--black);padding:8px 20px 26px;display:flex;flex-direction:column;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s;border-top:1px solid #222;box-shadow:0 24px 40px rgba(0,0,0,.5)}
+.menu-open nav.drawer{transform:none;opacity:1;visibility:visible}
+nav.drawer a.l{padding:17px 4px;border-bottom:1px solid #222;font-weight:500;font-size:1.05rem;color:#eee;display:flex;justify-content:space-between;align-items:center}
+nav.drawer a.l svg{color:var(--pink);width:1em;height:1em}
+nav.drawer .btn{margin-top:22px}
+.dnav{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--pink),var(--pink-d));color:#fff;font-weight:700;font-size:1.06rem;padding:18px 30px;border-radius:999px;box-shadow:0 12px 30px rgba(255,46,147,.4);transition:transform .15s,box-shadow .15s;width:100%;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(255,46,147,.5)}
+.btn svg{width:1.2em;height:1.2em}
+.btn-wrap{display:flex;justify-content:center}
+.micro{font-size:.82rem;color:#aaa;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.micro svg{width:1em;height:1em;color:var(--pink)}
+
+/* hero */
+.hero{background:var(--black);color:#fff;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden;padding-top:64px}
+.hero::before{content:"";position:absolute;width:420px;height:420px;right:-140px;top:30%;background:radial-gradient(circle,rgba(255,46,147,.28),transparent 65%);pointer-events:none}
+.hero .photo{position:relative;flex:1 1 auto;min-height:230px;max-height:560px}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.1) 0%,transparent 35%,rgba(10,10,10,.85) 82%,var(--black) 100%)}
+.hero .txt{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;padding:0 20px 22px;margin-top:-64px;width:100%;max-width:1080px;margin-left:auto;margin-right:auto}
+.tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:rgba(255,46,147,.14);border:1px solid rgba(255,46,147,.4);color:#ff7cbc;font-weight:600;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.hero h1{font-size:clamp(1.55rem,6.6vw,2.6rem);line-height:1.1;font-weight:800;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero .sub{color:#d2d2d2;font-size:.97rem;line-height:1.45}
+.chips{display:none}
+
+/* sections */
+section{padding:68px 0}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--pink);font-weight:700;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--pink)}
+h2{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.14;font-weight:800;letter-spacing:-.015em;margin-bottom:18px}
+h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:var(--pink)}
+p.lead{color:var(--muted);font-size:1.05rem}
+
+/* pra quem */
+.para{background:var(--blush)}
+.list{list-style:none;display:grid;gap:12px;margin:26px 0}
+.list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(212,20,111,.07)}
+.list li .ic{width:42px;height:42px;border-radius:12px;background:var(--black);color:var(--pink);display:grid;place-items:center;flex:none}
+.list li .ic svg{width:21px;height:21px}
+.list b{display:block;font-weight:700;margin-bottom:2px}
+.list span.d{color:var(--muted);font-size:.95rem}
+.callout{background:var(--black);color:#fff;border-radius:var(--radius);padding:24px;font-size:1.08rem;border-left:4px solid var(--pink)}
+.callout b{color:var(--pink)}
+
+/* passos */
+.steps{display:grid;gap:14px;margin-top:28px;counter-reset:s}
+.step{display:flex;gap:16px;padding:22px 20px;border-radius:var(--radius);background:#fff;border:1px solid #f0dfe8;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+.step .ic{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--pink-d));color:#fff;display:grid;place-items:center;flex:none}
+.step .ic svg{width:24px;height:24px}
+.step h3{font-size:1.1rem;font-weight:700;margin-bottom:4px;line-height:1.25}
+.step p{color:var(--muted);font-size:.96rem}
+.step::after{counter-increment:s;content:"0" counter(s);position:absolute;top:14px;right:18px;font-weight:800;font-size:.85rem;color:#e7cddb}
+
+/* sobre */
+.sobre{background:var(--black);color:#fff;position:relative;overflow:hidden}
+.sobre::before{content:"";position:absolute;width:380px;height:380px;left:-160px;bottom:-100px;background:radial-gradient(circle,rgba(255,46,147,.2),transparent 65%)}
+.sobre .wrap{position:relative}
+.sobre .foto{border-radius:var(--radius);overflow:hidden;margin-bottom:28px;max-height:540px;border:1px solid #2a2a2a}
+.sobre .foto img{width:100%;max-height:540px;object-fit:cover;object-position:50% 30%}
+.sobre p{color:#d8d8d8;margin-bottom:14px;font-size:1.04rem}
+.sobre h2{color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.stat{background:var(--black2);border:1px solid #2a2a2a;border-radius:16px;padding:18px}
+.stat b{display:block;font-size:1.8rem;color:var(--pink);line-height:1.1;font-weight:800}
+.stat span{font-size:.88rem;color:#bbb}
+.ig{display:inline-flex;align-items:center;gap:8px;color:var(--pink);font-weight:600}
+
+/* faq */
+details{border-bottom:1px solid #efdfe8}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;padding:18px 0}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s;color:var(--pink)}
+details[open] summary svg{transform:rotate(180deg)}
+details p{color:var(--muted);padding:0 0 18px}
+
+/* final */
+.final{background:linear-gradient(160deg,#0a0a0a 0%,#2a0c1d 55%,#5c1240 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:auto -100px -160px auto;width:420px;height:420px;background:radial-gradient(circle,rgba(255,46,147,.35),transparent 65%)}
+.final .wrap{position:relative}
+.final h2{color:#fff}
+.final p{margin-bottom:26px;color:#e8d5df}
+footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;padding:26px 20px 100px}
+
+/* sticky mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.94);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .btn{padding:15px 20px}
+
+@media(max-height:700px) and (max-width:819px){.hero .sub{display:none}}
+
+@media(min-width:820px){
+  .bar{height:72px}
+  header{}
+  nav.drawer,.burger{display:none}
+  .dnav{display:flex;align-items:center;gap:30px;font-size:.95rem;color:#ddd}
+  .dnav a:hover{color:var(--pink)}
+  .dnav .btn{width:auto;padding:12px 24px;font-size:.92rem;box-shadow:none;color:#fff}
+  html{scroll-padding-top:80px}
+  .hero{padding-top:72px;flex-direction:row-reverse;align-items:stretch;max-width:none}
+  .hero .photo{flex:0 0 46%;max-height:none;min-height:640px}
+  .hero .photo::after{background:linear-gradient(270deg,transparent 40%,var(--black) 100%)}
+  .hero .txt{margin:0;padding:0 56px 0 max(20px,calc((100vw - 1080px)/2));justify-content:center;gap:22px;max-width:none;flex:1}
+  .hero h1{font-size:clamp(2.2rem,3.6vw,3.2rem)}
+  .hero .sub{font-size:1.1rem;max-width:520px}
+  .hero .btn{width:auto;align-self:flex-start}
+  .hero .micro{justify-content:flex-start}
+  .chips{display:flex;flex-wrap:wrap;gap:10px 22px;color:#bbb;font-size:.9rem}
+  .chips span{display:inline-flex;gap:8px;align-items:center}
+  .chips svg{color:var(--pink);width:1.1em;height:1.1em}
+  .btn-wrap .btn{width:auto}
+  section{padding:100px 0}
+  .steps{grid-template-columns:1fr 1fr}
+  .sobre .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+  .sobre .foto{margin:0}
+  .sticky{display:none}
+  footer{padding-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+    <symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 12h3"/></symbol>
+    <symbol id="scale" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9a5 5 0 0 1 8 0l-4 3z"/></symbol>
+    <symbol id="loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="wrap bar">
+    <a href="#inicio" class="logo" aria-label="Ariela Ribeiro, Personal Trainer">
+      <span class="n"><b>Ariela Ribeiro</b><small>Personal Trainer</small></span>
+    </a>
+    <nav class="dnav" aria-label="Principal">
+      <a href="#para-quem">Para quem é</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Quem sou eu</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn cta" href="FORM_URL">Quero minha vaga</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
+      <svg class="i b" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="i x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Menu">
+    <a class="l" href="#para-quem">Para quem é <svg class="i"><use href="#arrow"/></svg></a>
+    <a class="l" href="#como-funciona">Como funciona <svg class="i"><use href="#arrow"/></svg></a>
+    <a class="l" href="#sobre">Quem sou eu <svg class="i"><use href="#arrow"/></svg></a>
+    <a class="l" href="#duvidas">Dúvidas <svg class="i"><use href="#arrow"/></svg></a>
+    <a class="btn cta" href="FORM_URL">Quero minha vaga <svg class="i"><use href="#arrow"/></svg></a>
+  </nav>
+</header>
+
+<main id="inicio">
+
+<!-- 1. TOPO -->
+<div class="hero">
+  <div class="photo"><img src="foto-topo.jpg" alt="Ariela Ribeiro, personal trainer" fetchpriority="high"></div>
+  <div class="txt">
+    <div class="tag">Consultoria online para mulheres 40+</div>
+    <h1>Ajudo mulheres 40+ a perder <em>6kg de gordura</em> sem perder músculos, treinando em casa ou na academia.</h1>
+    <p class="sub">Treino de força individual, check-ins semanais e suporte direto comigo no WhatsApp.</p>
+    <a class="btn cta" href="FORM_URL">Quero minha vaga <svg class="i"><use href="#arrow"/></svg></a>
+    <div class="micro"><svg class="i"><use href="#clock"/></svg> Aplicação rápida, leva poucos minutos</div>
+    <div class="chips">
+      <span><svg class="i"><use href="#award"/></svg> 20 anos de experiência</span>
+      <span><svg class="i"><use href="#user"/></svg> Acompanhamento individual</span>
+      <span><svg class="i"><use href="#home"/></svg> Em casa ou na academia</span>
+    </div>
+  </div>
+</div>
+
+<!-- 2. PRA QUEM É -->
+<section class="para" id="para-quem">
+  <div class="wrap">
+    <div class="eyebrow">Para quem é</div>
+    <h2>Feito para a mulher 40+ que <em>cansou de tentar</em> e não ver resultado</h2>
+    <p class="lead">Depois dos 40 o corpo muda. O que funcionava antes deixa de funcionar, e treino genérico só te frustra.</p>
+    <ul class="list">
+      <li><div class="ic"><svg class="i"><use href="#scale"/></svg></div><div><b>A balança não desce como antes</b><span class="d">Você se esforça e o corpo parece não responder.</span></div></li>
+      <li><div class="ic"><svg class="i"><use href="#loop"/></svg></div><div><b>Já tentou dieta e treino de internet</b><span class="d">Começou várias vezes e não conseguiu manter, porque nada era feito para a sua fase.</span></div></li>
+      <li><div class="ic"><svg class="i"><use href="#battery"/></svg></div><div><b>Quer mais energia e firmeza</b><span class="d">Perder gordura, mas sem perder massa muscular e sem ficar flácida.</span></div></li>
+      <li><div class="ic"><svg class="i"><use href="#home"/></svg></div><div><b>Precisa de um treino que caiba na sua rotina</b><span class="d">Em casa ou na academia, do jeito que for possível para você.</span></div></li>
+    </ul>
+    <div class="callout">Se você se identificou, o treino de força com acompanhamento de perto é o <b>caminho mais seguro</b> para mudar seu corpo depois dos 40.</div>
+  </div>
+</section>
+
+<!-- 3. RESULTADOS (adicionar antes e depois aqui) -->
+<!-- RESULTADOS_AQUI -->
+
+<!-- 4. BOTÃO -->
+<section style="padding:48px 0;background:#fff">
+  <div class="wrap">
+    <div class="btn-wrap"><a class="btn cta" href="FORM_URL">Quero minha vaga <svg class="i"><use href="#arrow"/></svg></a></div>
+    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px">Preencha a aplicação e eu entro em contato com você.</p>
+  </div>
+</section>
+
+<!-- 5. COMO FUNCIONA -->
+<section id="como-funciona" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">Como funciona</div>
+    <h2>Um acompanhamento <em>completo</em>, de perto, do começo ao fim</h2>
+    <div class="steps">
+      <div class="step"><div class="ic"><svg class="i"><use href="#video"/></svg></div><div><h3>Avaliação inicial individual</h3><p>Vídeo chamada para entender sua rotina, seu momento, seu objetivo e seu histórico.</p></div></div>
+      <div class="step"><div class="ic"><svg class="i"><use href="#dumbbell"/></svg></div><div><h3>Treino de força para mulher 40+</h3><p>Para fazer em casa ou na academia, com vídeos de execução e ajustado de acordo com a sua evolução.</p></div></div>
+      <div class="step"><div class="ic"><svg class="i"><use href="#book"/></svg></div><div><h3>Acesso ao método</h3><p>Aulas gravadas sobre treino, alimentação e suplementação para você entender o processo.</p></div></div>
+      <div class="step"><div class="ic"><svg class="i"><use href="#refresh"/></svg></div><div><h3>Check-ins semanais</h3><p>Para corrigir a rota, revisar resultados e manter você no caminho.</p></div></div>
+      <div class="step"><div class="ic"><svg class="i"><use href="#chat"/></svg></div><div><h3>Suporte no WhatsApp direto comigo</h3><p>Tire dúvidas, receba direção e não trave no meio do processo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. QUEM SOU EU -->
+<section class="sobre" id="sobre">
+  <div class="wrap">
+    <div class="foto"><img src="foto-sobre.jpg" alt="Ariela Ribeiro sentada sobre o colchonete" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">Quem sou eu</div>
+      <h2>Oi, eu sou a <em>Ariela</em></h2>
+      <p>Sou formada em Educação Física e há 20 anos trabalho com treino, vivendo de perto o que funciona de verdade no mercado fitness.</p>
+      <p>Hoje meu foco é um só: treinar mulheres 40+. Entendo as mudanças dessa fase e monto o treino de força e a orientação certa para você perder gordura sem perder músculos.</p>
+      <p>Aqui você não é só mais uma aluna. Eu acompanho de perto, ajusto o que precisar e caminho com você até o resultado.</p>
+      <div class="stats">
+        <div class="stat"><b>20 anos</b><span>de experiência</span></div>
+        <div class="stat"><b>40+</b><span>meu foco de atendimento</span></div>
+      </div>
+      <a class="ig" href="https://instagram.com/arielaribeiro_personal" target="_blank" rel="noopener"><svg class="i"><use href="#insta"/></svg> @arielaribeiro_personal</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas">
+  <div class="wrap">
+    <div class="eyebrow">Dúvidas</div>
+    <h2>Perguntas <em>frequentes</em></h2>
+    <details><summary>Preciso ter academia?<svg class="i"><use href="#chev"/></svg></summary><p>Não. O treino é montado para você fazer em casa ou na academia, conforme o que você tem disponível.</p></details>
+    <details><summary>Nunca treinei força. Posso entrar?<svg class="i"><use href="#chev"/></svg></summary><p>Pode. Você recebe vídeos de execução e aulas do método, e o treino é ajustado de acordo com a sua evolução.</p></details>
+    <details><summary>Como entro na consultoria?<svg class="i"><use href="#chev"/></svg></summary><p>Clique no botão, preencha o formulário de aplicação e eu entro em contato para entender seu momento.</p></details>
+    <details><summary>Vou ter acompanhamento ou recebo só a planilha?<svg class="i"><use href="#chev"/></svg></summary><p>Acompanhamento de verdade: avaliação por vídeo chamada, check-ins semanais e suporte direto comigo no WhatsApp.</p></details>
+    <details><summary>Tenho dor ou limitação. Consigo treinar?<svg class="i"><use href="#chev"/></svg></summary><p>Conte tudo na avaliação inicial. Seu histórico é levado em conta na hora de montar e ajustar o treino.</p></details>
+  </div>
+</section>
+
+<!-- 7. BOTÃO FINAL -->
+<section class="final" id="aplicar">
+  <div class="wrap">
+    <h2>Chegou a hora de treinar do jeito certo para a sua fase</h2>
+    <p>Preencha a aplicação e vamos começar a sua transformação.</p>
+    <div class="btn-wrap"><a class="btn cta" href="FORM_URL">Quero minha vaga <svg class="i"><use href="#arrow"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Ariela Ribeiro, Personal Trainer · <a href="https://instagram.com/arielaribeiro_personal" target="_blank" rel="noopener" style="color:#ddd">@arielaribeiro_personal</a></footer>
+
+<div class="sticky" id="sticky"><a class="btn cta" href="FORM_URL">Quero minha vaga <svg class="i"><use href="#arrow"/></svg></a></div>
+
+<script>
+(function(){
+  var b=document.getElementById('burger'),h=document.getElementById('top');
+  function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+  b.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});
+  document.querySelectorAll('#drawer a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  var s=document.getElementById('sticky'),hero=document.querySelector('.hero'),fin=document.getElementById('aplicar');
+  function chk(){
+    var hb=hero.getBoundingClientRect().bottom,fr=fin.getBoundingClientRect();
+    s.classList.toggle('show',hb<0&&!(fr.top<innerHeight&&fr.bottom>0));
+  }
+  addEventListener('scroll',chk,{passive:true});chk();
+})();
+</script>
+</body>
+</html>
