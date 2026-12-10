@@ -60,8 +60,8 @@ nav.drawer .btn{margin-top:22px}
 /* hero */
 .hero{background:var(--black);color:#fff;position:relative;overflow:hidden;height:100svh;min-height:600px}
 .hero::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:35%;background:radial-gradient(circle,rgba(255,46,147,.25),transparent 65%);pointer-events:none}
-.hero .photo{position:absolute;top:64px;left:0;right:0;height:60%}
-.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero .photo{position:absolute;top:64px;left:0;right:0}
+.hero .photo img{width:100%;height:auto;aspect-ratio:847/1280;object-fit:cover}
 .hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.15) 0%,transparent 30%,rgba(10,10,10,.8) 80%,var(--black) 100%)}
 .hero .txt{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:40px 20px 20px;background:linear-gradient(180deg,transparent,var(--black) 38px)}
 .tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:rgba(255,46,147,.14);border:1px solid rgba(255,46,147,.4);color:#ff7cbc;font-weight:600;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
@@ -126,14 +126,10 @@ details p{color:var(--muted);padding:0 0 18px}
 .final .wrap{position:relative}
 .final h2{color:#fff}
 .final p{margin-bottom:26px;color:#e8d5df}
-footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;padding:26px 20px 100px}
+footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;padding:26px 20px 30px}
 
-/* sticky mobile */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.94);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s}
-.sticky.show{transform:none}
-.sticky .btn{padding:15px 20px}
 
-@media(max-height:720px) and (max-width:819px){.hero .sub{display:none}}
+@media(max-width:819px){.hero .sub,.hero .tag{display:none}.hero .txt{padding-top:30px}}
 
 @media(min-width:820px){
   .bar{height:72px}
@@ -144,9 +140,12 @@ footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;
   .dnav .btn{width:auto;padding:12px 24px;font-size:.92rem;box-shadow:none;color:#fff}
   html{scroll-padding-top:80px}
   .hero{height:100svh;min-height:620px;max-height:820px;display:flex;flex-direction:row;padding-top:72px}
-  .hero .photo{position:absolute;top:72px;bottom:0;right:0;left:auto;height:auto;width:44%}
-  .hero .photo::after{background:linear-gradient(270deg,transparent 45%,var(--black) 100%)}
+  .hero .photo{position:absolute;top:72px;bottom:0;right:max(0px,calc((100vw - 1080px)/2));left:auto;width:min(38%,480px)}
+  .hero .photo img{height:100%;object-position:50% 0}
+  .hero .photo::after{background:linear-gradient(90deg,var(--black) 0%,transparent 30%,transparent 85%,var(--black) 100%),linear-gradient(0deg,var(--black) 0%,transparent 14%)}
   .hero .txt{position:relative;background:none;width:58%;max-width:none;padding:0 40px 0 max(20px,calc((100vw - 1080px)/2));justify-content:center;gap:20px;align-self:stretch}
+  .hero .sub,.hero .tag{display:block}
+  .hero .tag{display:inline-flex}
   .hero h1{font-size:clamp(2rem,3.1vw,2.9rem)}
   .hero .sub{font-size:1.08rem;max-width:520px}
   .hero .btn{width:auto;align-self:flex-start}
@@ -159,7 +158,6 @@ footer{background:var(--black);color:#8f8f8f;text-align:center;font-size:.85rem;
   .steps{grid-template-columns:1fr 1fr}
   .sobre .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
   .sobre .foto{margin:0}
-  .sticky{display:none}
   footer{padding-bottom:30px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -334,7 +332,6 @@ details{border-bottom:1px solid #2b1c25}
 
 <footer>© 2026 Ariela Ribeiro, Personal Trainer · <a href="https://instagram.com/arielaribeiro_personal" target="_blank" rel="noopener" style="color:#ddd">@arielaribeiro_personal</a></footer>
 
-<div class="sticky" id="sticky"><a class="btn cta" href="FORM_URL">Quero minha vaga <svg class="i"><use href="#arrow"/></svg></a></div>
 
 <script>
 (function(){
@@ -342,12 +339,6 @@ details{border-bottom:1px solid #2b1c25}
   function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
   b.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});
   document.querySelectorAll('#drawer a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
-  var s=document.getElementById('sticky'),hero=document.querySelector('.hero'),fin=document.getElementById('aplicar');
-  function chk(){
-    var hb=hero.getBoundingClientRect().bottom,fr=fin.getBoundingClientRect();
-    s.classList.toggle('show',hb<0&&!(fr.top<innerHeight&&fr.bottom>0));
-  }
-  addEventListener('scroll',chk,{passive:true});chk();
 })();
 </script>
 </body>
