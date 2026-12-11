@@ -177,6 +177,44 @@ details{border-bottom:1px solid #2b1c25}
 .final::before{background:radial-gradient(circle,rgba(0,0,0,.25),transparent 65%)}
 .final p{color:#fff}
 .final .btn{background:var(--black);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
+/* assistente */
+#ar-launch{position:fixed;right:16px;bottom:16px;z-index:70;width:66px;height:66px;border-radius:50%;border:3px solid var(--pink);padding:0;background:var(--black);cursor:pointer;box-shadow:0 10px 28px rgba(255,46,147,.5)}
+#ar-launch img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#ar-launch .dot,#ar-chat .dot{position:absolute;right:0;bottom:2px;width:15px;height:15px;border-radius:50%;background:#3ddc84;border:2px solid var(--black)}
+#ar-tip{position:fixed;right:94px;bottom:30px;z-index:70;background:var(--panel);color:#fff;border:1px solid var(--pink);font-size:.85rem;font-weight:600;padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:210px;display:none;cursor:pointer}
+#ar-chat{position:fixed;right:16px;bottom:94px;z-index:80;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100vh - 120px));background:var(--black);border:1px solid var(--pink);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.65);display:none;flex-direction:column;overflow:hidden}
+#ar-chat.open{display:flex}
+#ar-launch.hide{display:none}
+.ar-h{background:linear-gradient(135deg,#ff2e93,#a80f5a);padding:14px 16px;display:flex;gap:12px;align-items:center}
+.ar-av{position:relative;width:46px;height:46px;flex:none}
+.ar-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.ar-h b{display:block;font-size:.98rem}.ar-h small{font-size:.74rem;opacity:.92}
+.ar-x{margin-left:auto;background:none;border:0;color:#fff;cursor:pointer;width:36px;height:36px;display:grid;place-items:center}.ar-x svg{width:22px;height:22px}
+.ar-prog{height:4px;background:#2b1c25}#ar-bar{height:100%;width:0;background:var(--pink);transition:width .4s}
+.ar-b{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--black)}
+.ar-m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.5;white-space:pre-line}
+.ar-m.bot{background:var(--panel);border:1px solid #2b1c25;border-bottom-left-radius:4px;align-self:flex-start}
+.ar-m.me{background:var(--pink);border-bottom-right-radius:4px;align-self:flex-end}
+.ar-m.typing{display:flex;gap:4px;padding:14px}
+.ar-m.typing i{width:7px;height:7px;border-radius:50%;background:#b9aeb4;animation:arb 1s infinite}
+.ar-m.typing i:nth-child(2){animation-delay:.15s}.ar-m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes arb{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.ar-q{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.ar-q button,.ar-cta{font:inherit;font-size:.84rem;font-weight:600;color:#ff8ec6;background:transparent;border:1.5px solid var(--pink);border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none}
+.ar-q button:hover{background:var(--pink);color:#fff}
+.ar-cta{background:linear-gradient(135deg,var(--pink),var(--pink-d));color:#fff;align-self:stretch;text-align:center;padding:14px;font-size:.95rem}
+.ar-f{display:flex;gap:8px;padding:12px;border-top:1px solid #2b1c25;background:#110a0f}
+.ar-f input{flex:1;min-width:0;background:var(--panel);border:1px solid #2b1c25;border-radius:999px;padding:11px 16px;color:#fff;font:inherit;font-size:16px;outline:none}
+.ar-f input:focus{border-color:var(--pink)}
+.ar-f button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--pink);color:#fff;cursor:pointer;display:grid;place-items:center}
+.ar-f button svg{width:20px;height:20px}
+.ar-card{align-self:stretch;background:var(--panel);border:1px solid var(--pink);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ar-card h4{font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;color:#ff8ec6}
+.ar-r b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:2px}
+.ar-r span{font-size:.88rem;color:#ececec;line-height:1.45}
+.ar-note{font-size:.74rem;color:#9d9298;border-top:1px solid #2b1c25;padding-top:8px}
+@media(max-width:600px){#ar-chat{right:0;left:0;width:auto;bottom:0;border-radius:0;border:0;height:100vh;height:100dvh}#ar-tip{right:90px;bottom:28px}}
 </style>
 </head>
 <body>
@@ -340,6 +378,114 @@ details{border-bottom:1px solid #2b1c25}
   function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
   b.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});
   document.querySelectorAll('#drawer a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+})();
+</script>
+
+<div id="ar-tip">Oi! Quer fazer um diagnóstico rápido do seu treino?</div>
+<button id="ar-launch" aria-label="Abrir chat com a assistente da Ariela"><img src="avatar.jpg" alt="Ariela Ribeiro"><span class="dot"></span></button>
+<div id="ar-chat" role="dialog" aria-label="Assistente da Ariela Ribeiro">
+  <div class="ar-h">
+    <div class="ar-av"><img src="avatar.jpg" alt="Ariela Ribeiro"><span class="dot"></span></div>
+    <div><b>Assistente da Ariela</b><small>Online agora · diagnóstico em 1 minuto</small></div>
+    <button class="ar-x" aria-label="Fechar chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ar-prog"><div id="ar-bar"></div></div>
+  <div class="ar-b" id="ar-body"></div>
+  <form class="ar-f" id="ar-form" autocomplete="off" style="display:none">
+    <input id="ar-in" type="text" placeholder="Digite aqui..." aria-label="Digite sua resposta">
+    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  </form>
+</div>
+<script>
+(function(){
+var FORM="FORM_URL";
+var chat=document.getElementById('ar-chat'),launch=document.getElementById('ar-launch'),tip=document.getElementById('ar-tip'),body=document.getElementById('ar-body'),form=document.getElementById('ar-form'),input=document.getElementById('ar-in'),bar=document.getElementById('ar-bar');
+var STEPS=[
+{id:"nome",q:"Para começar, qual é o seu nome?",text:true},
+{id:"idade",q:"Prazer, {nome}! Qual a sua faixa de idade?",o:["40 a 44","45 a 49","50 a 54","55 ou mais"]},
+{id:"objetivo",q:"Qual é o seu principal objetivo agora?",o:["Perder gordura","Ganhar firmeza e massa muscular","Os dois","Mais energia e saúde"]},
+{id:"exp",q:"Como está a sua relação com o treino de força?",o:["Nunca fiz","Parei há muito tempo","Treino, mas sem resultado","Treino com regularidade"]},
+{id:"dificuldade",q:"O que mais atrapalha você hoje?",o:["Não consigo manter a constância","Falta de tempo","Não sei se estou fazendo certo","Meu corpo não responde como antes"]},
+{id:"saude",q:"Tem alguma dor, lesão ou condição que precise de cuidado?",o:["Não tenho","Dor ou lesão","Condição de saúde","Menopausa ou climatério"]},
+{id:"freq",q:"Quantas vezes por semana você consegue treinar?",o:["2 vezes","3 vezes","4 vezes ou mais","Ainda não sei"]},
+{id:"local",q:"Onde você prefere treinar?",o:["Em casa","Na academia","Posso nos dois"]}
+];
+var A={},cur=0,busy=false,started=false;
+function el(t,c,x){var d=document.createElement(t);if(c)d.className=c;if(x!=null)d.textContent=x;return d}
+function down(){body.scrollTop=body.scrollHeight}
+function add(text,who){var d=el('div','ar-m '+who,text);body.appendChild(d);down();return d}
+function typing(cb,ms){busy=true;var t=el('div','ar-m bot typing');t.innerHTML='<i></i><i></i><i></i>';body.appendChild(t);down();setTimeout(function(){t.remove();busy=false;cb()},ms||700)}
+function clearChips(){body.querySelectorAll('.ar-q').forEach(function(x){x.remove()})}
+function progress(){bar.style.width=Math.min(100,Math.round(cur/STEPS.length*100))+'%'}
+function ask(){
+ progress();
+ if(cur>=STEPS.length){return finish()}
+ var st=STEPS[cur];
+ typing(function(){
+  add(st.q.replace('{nome}',A.nome||''),'bot');
+  if(st.text){form.style.display='flex';input.placeholder='Digite seu nome...';input.focus()}
+  else{form.style.display='none';var w=el('div','ar-q');st.o.forEach(function(o){var b=el('button',null,o);b.type='button';b.onclick=function(){answer(o)};w.appendChild(b)});body.appendChild(w);down()}
+ },cur===0?500:650)
+}
+function answer(v){
+ if(busy)return;v=String(v).trim();if(!v)return;
+ var st=STEPS[cur];if(st.id==='nome'){v=v.replace(/[<>]/g,'').slice(0,40);v=v.charAt(0).toUpperCase()+v.slice(1)}
+ clearChips();A[st.id]=v;add(v,'me');form.style.display='none';cur++;ask()
+}
+function plan(){
+ var focos={"Perder gordura":"Perda de gordura preservando a massa muscular: treino de força como base, para mudar a composição do corpo e não só o número da balança.","Ganhar firmeza e massa muscular":"Ganho de firmeza e massa muscular: progressão de carga planejada e boa execução, ajustadas ao seu nível.","Os dois":"Recomposição corporal: perder gordura e ganhar firmeza ao mesmo tempo, com o treino de força no centro.","Mais energia e saúde":"Saúde e disposição: treino de força em ritmo adequado, com evolução constante e segura."};
+ var freq;
+ if(A.exp==="Nunca fiz"||A.exp==="Parei há muito tempo")freq="Começar com 3 vezes por semana e evoluir aos poucos, sem pular etapas.";
+ else if(A.exp==="Treino, mas sem resultado")freq="3 a 4 vezes por semana, com o planejamento revisto. Quase sempre o problema é a estratégia, não o esforço.";
+ else freq="3 a 4 vezes por semana, com ajustes conforme a sua evolução.";
+ if(A.freq==="2 vezes")freq+=" Você tem 2 dias: dá para começar assim e aumentar quando a rotina permitir.";
+ var apoio={"Não consigo manter a constância":"Check-ins semanais e metas curtas para você ver resultado cedo e manter o ritmo.","Falta de tempo":"Treino objetivo, montado para caber na sua rotina, priorizando o que traz mais retorno.","Não sei se estou fazendo certo":"Vídeos de execução de cada exercício e suporte direto no WhatsApp para tirar dúvidas.","Meu corpo não responde como antes":"Ajuste de estímulo e progressão de carga: depois dos 40 o corpo pede um treino pensado para essa fase."}[A.dificuldade];
+ var aten=[];
+ if(A.saude==="Dor ou lesão")aten.push("Dor ou lesão: a avaliação inicial adapta o treino com segurança.");
+ if(A.saude==="Condição de saúde")aten.push("Condição de saúde: conte o seu histórico na avaliação, para o treino ser ajustado com cuidado.");
+ if(A.saude==="Menopausa ou climatério")aten.push("Menopausa ou climatério: o treino de força é grande aliado nessa fase, e o plano considera como você está se sentindo.");
+ if(!aten.length)aten.push("Nenhum ponto de atenção informado. A avaliação inicial confirma o seu ponto de partida.");
+ var onde={"Em casa":"Treino para fazer em casa, com vídeos de execução.","Na academia":"Treino para a academia, com vídeos de execução.","Posso nos dois":"Treino que funciona em casa e na academia, você escolhe o dia a dia."}[A.local];
+ return {foco:focos[A.objetivo],freq:freq,apoio:apoio,aten:aten,onde:onde}
+}
+function summary(){
+ return "Resumo do meu diagnóstico\n\nNome: "+A.nome+"\nIdade: "+A.idade+"\nObjetivo: "+A.objetivo+"\nRelação com treino: "+A.exp+"\nMaior dificuldade: "+A.dificuldade+"\nSaúde: "+A.saude+"\nDisponibilidade: "+A.freq+"\nLocal: "+A.local
+}
+function card(P){
+ var c=el('div','ar-card');
+ c.appendChild(el('h4',null,'Seu diagnóstico, '+A.nome));
+ function row(t,x){var r=el('div','ar-r');r.appendChild(el('b',null,t));r.appendChild(el('span',null,x));c.appendChild(r)}
+ row('Foco recomendado',P.foco);row('Frequência',P.freq);row('Como vou te apoiar',P.apoio);row('Onde treinar',P.onde);row('Pontos de atenção',P.aten.join(' '));
+ c.appendChild(el('p','ar-note','Orientação inicial com base nas suas respostas. A Ariela confirma tudo na avaliação individual.'));
+ body.appendChild(c);down()
+}
+function finish(){
+ progress();
+ typing(function(){
+  add("Pronto, "+A.nome+"! Analisei suas respostas e montei o seu diagnóstico inicial:",'bot');
+  var P=plan();card(P);var msg=summary();
+  setTimeout(function(){
+   add("Quer que a Ariela analise o seu caso de perto? Preencha a aplicação e ela entra em contato com você.",'bot');
+   var a=el('a','ar-cta','Quero minha vaga');a.href=FORM;a.target='_blank';a.rel='noopener';body.appendChild(a);
+   var w=el('div','ar-q');
+   var cp=el('button',null,'Copiar meu resumo');cp.type='button';
+   cp.onclick=function(){var ok=function(){cp.textContent='Resumo copiado!'};try{navigator.clipboard.writeText(msg).then(ok,function(){showMsg(msg)})}catch(e){showMsg(msg)}};
+   w.appendChild(cp);
+   var rs=el('button',null,'Refazer diagnóstico');rs.type='button';rs.onclick=restart;w.appendChild(rs);
+   body.appendChild(w);down()
+  },500)
+ },1400)
+}
+function showMsg(m){var d=el('div','ar-m bot',m);d.style.userSelect='text';body.appendChild(d);down()}
+function restart(){body.innerHTML='';A={};cur=0;progress();ask()}
+function open(){chat.classList.add('open');launch.classList.add('hide');tip.style.display='none';
+ if(!started){started=true;busy=true;setTimeout(function(){busy=false;add("Oi! Eu sou a assistente da Ariela Ribeiro, personal trainer especialista em mulheres 40+.",'bot');typing(function(){add("Vou fazer algumas perguntas rápidas, leva cerca de 1 minuto, para montar o seu diagnóstico inicial de treino.",'bot');cur=0;ask()},900)},350)}
+ else if(form.style.display==='flex')setTimeout(function(){input.focus()},50)}
+function close(){chat.classList.remove('open');launch.classList.remove('hide')}
+launch.onclick=open;tip.onclick=open;chat.querySelector('.ar-x').onclick=close;
+form.onsubmit=function(e){e.preventDefault();var v=input.value;input.value='';answer(v)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+setTimeout(function(){if(!chat.classList.contains('open'))tip.style.display='block'},3500);
 })();
 </script>
 </body>
