@@ -215,6 +215,23 @@ details{border-bottom:1px solid #2b1c25}
 .ar-r span{font-size:.88rem;color:#ececec;line-height:1.45}
 .ar-note{font-size:.74rem;color:#9d9298;border-top:1px solid #2b1c25;padding-top:8px}
 @media(max-width:600px){#ar-chat{right:0;left:0;width:auto;bottom:0;border-radius:0;border:0;height:100vh;height:100dvh}#ar-tip{right:90px;bottom:28px}}
+
+/* resultados */
+.res{background:var(--black);overflow:hidden}
+.res .head{margin-bottom:26px}
+.car{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:4px 20px 8px;margin:0 -20px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 84%;min-width:0;scroll-snap-align:center;border-radius:var(--radius);overflow:hidden;border:1px solid #2b1c25;background:var(--panel)}
+.slide img{width:100%;height:auto;display:block}
+.car-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}
+.car-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--pink);background:transparent;color:var(--pink);display:grid;place-items:center;cursor:pointer}
+.car-btn:hover{background:var(--pink);color:#fff}
+.car-btn svg{width:20px;height:20px}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#3b2632;padding:0;cursor:pointer;transition:.2s}
+.dots button.on{background:var(--pink);width:24px;border-radius:6px}
+@media(min-width:820px){.car-ctl{display:none}.track{padding:4px 0 8px;margin:0}.slide{flex:0 0 calc((100% - 28px)/3)}}
 </style>
 </head>
 <body>
@@ -248,6 +265,7 @@ details{border-bottom:1px solid #2b1c25}
     <nav class="dnav" aria-label="Principal">
       <a href="#para-quem">Para quem é</a>
       <a href="#como-funciona">Como funciona</a>
+      <a href="#resultados">Resultados</a>
       <a href="#sobre">Quem sou eu</a>
       <a href="#duvidas">Dúvidas</a>
       <a class="btn cta" href="FORM_URL">Quero minha vaga</a>
@@ -260,6 +278,7 @@ details{border-bottom:1px solid #2b1c25}
   <nav class="drawer" id="drawer" aria-label="Menu">
     <a class="l" href="#para-quem">Para quem é <svg class="i"><use href="#arrow"/></svg></a>
     <a class="l" href="#como-funciona">Como funciona <svg class="i"><use href="#arrow"/></svg></a>
+    <a class="l" href="#resultados">Resultados <svg class="i"><use href="#arrow"/></svg></a>
     <a class="l" href="#sobre">Quem sou eu <svg class="i"><use href="#arrow"/></svg></a>
     <a class="l" href="#duvidas">Dúvidas <svg class="i"><use href="#arrow"/></svg></a>
     <a class="btn cta" href="FORM_URL">Quero minha vaga <svg class="i"><use href="#arrow"/></svg></a>
@@ -302,7 +321,40 @@ details{border-bottom:1px solid #2b1c25}
 </section>
 
 <!-- 3. RESULTADOS (adicionar antes e depois aqui) -->
-<!-- RESULTADOS_AQUI -->
+<section class="res" id="resultados">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Resultados</div>
+      <h2>Alunas que <em>mudaram o corpo</em> treinando com acompanhamento</h2>
+    </div>
+    <div class="car" id="car">
+      <div class="track" id="track" tabindex="0" aria-label="Resultados das alunas">
+        <figure class="slide"><img src="resultado-1.jpg" alt="Resultado de aluna: antes e depois" loading="lazy"></figure>
+        <figure class="slide"><img src="resultado-2.jpg" alt="Resultado de aluna: antes e depois" loading="lazy"></figure>
+        <figure class="slide"><img src="resultado-3.jpg" alt="Resultado de aluna: antes e depois" loading="lazy"></figure>
+      </div>
+      <div class="car-ctl">
+        <button class="car-btn" id="prev" aria-label="Resultado anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button class="car-btn" id="next" aria-label="Próximo resultado"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+var t=document.getElementById('track'),sl=t.children,d=document.getElementById('dots'),cur=0;
+function go(i){i=Math.max(0,Math.min(sl.length-1,i));t.scrollTo({left:sl[i].offsetLeft-t.offsetLeft-(t.clientWidth-sl[i].clientWidth)/2,behavior:'smooth'})}
+for(var i=0;i<sl.length;i++){(function(i){var b=document.createElement('button');b.setAttribute('aria-label','Ir para resultado '+(i+1));b.onclick=function(){go(i)};d.appendChild(b)})(i)}
+function upd(){var c=t.scrollLeft+t.clientWidth/2,best=0,bd=1e9;for(var i=0;i<sl.length;i++){var m=sl[i].offsetLeft-t.offsetLeft+sl[i].clientWidth/2,x=Math.abs(m-c);if(x<bd){bd=x;best=i}}cur=best;[].forEach.call(d.children,function(b,i){b.className=i===best?'on':''})}
+t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+document.getElementById('prev').onclick=function(){go(cur-1)};
+document.getElementById('next').onclick=function(){go(cur+1)};
+t.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+upd();
+})();
+</script>
+
 
 <!-- 4. BOTÃO -->
 <section style="padding:48px 0;background:var(--black)">
